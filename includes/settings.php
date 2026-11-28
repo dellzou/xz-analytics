@@ -100,7 +100,7 @@ function xz_ai_safe_redirect(bool $ok, string $msg): void
             'xz_ok'  => $ok ? 1 : 0,
             'xz_msg' => $msg,
         ],
-        admin_url('options-general.php')
+        admin_url('index.php')
     ));
     exit;
 }
@@ -231,13 +231,14 @@ function xz_ai_handle_form(): void
 }
 
 /**
- * 菜单：设置 → XZ AI 总结
+ * 菜单：仪表盘 → 内容数据 → AI 总结
  */
 function xz_ai_admin_menu(): void
 {
-    $hook = add_options_page(
-        'XZ AI 总结',
-        'XZ AI 总结',
+    $hook = add_submenu_page(
+        'index.php',
+        'AI 总结',
+        'AI 总结',
         'manage_options',
         'xz-ai-settings',
         'xz_ai_render_page'
@@ -267,7 +268,7 @@ function xz_ai_render_page(): void
     $enabled = !empty($cfg['enabled']) && $key !== '';
     ?>
     <div class="wrap xz-ai-wrap">
-        <h1 class="wp-heading-inline">XZ AI 总结</h1>
+        <h1 class="wp-heading-inline">AI 总结</h1>
         <a href="<?php echo esc_url(admin_url('index.php?page=xz-analytics')); ?>" class="page-title-action">返回内容数据</a>
         <hr class="wp-header-end">
 

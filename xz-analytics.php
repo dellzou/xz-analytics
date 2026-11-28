@@ -1,9 +1,9 @@
 <?php
 /**
- * Plugin Name: XZ 内容数据面板
+ * Plugin Name: 内容数据面板
  * Plugin URI:  https://github.com/dellzou/xz-analytics
  * Description: 从 Nginx 访问日志统计文章真实阅读量，在仪表盘展示哪些文章、哪些类型真正有人在读。
- * Version:     1.1.0
+ * Version:     1.1.1
  * Author:      ZouNing
  * Author URI:  https://xiaozou123.cn
  * License:     MIT
@@ -15,7 +15,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('XZ_ANALYTICS_VERSION', '1.1.0');
+define('XZ_ANALYTICS_VERSION', '1.1.1');
 define('XZ_ANALYTICS_FILE', __FILE__);
 define('XZ_ANALYTICS_DIR', plugin_dir_path(__FILE__));
 define('XZ_ANALYTICS_URL', plugin_dir_url(__FILE__));
@@ -233,7 +233,7 @@ function xz_analytics_register_widget()
     }
     wp_add_dashboard_widget(
         'xz_analytics_overview',
-        'XZ 内容数据 · 文章阅读排行',
+        '内容数据 · 文章阅读排行',
         'xz_analytics_dashboard_widget',
         null,
         null,
@@ -317,7 +317,7 @@ function xz_analytics_render_page()
     ?>
     <div class="wrap xz-panel-wrap">
         <h1 class="wp-heading-inline">内容数据面板</h1>
-        <a href="<?php echo esc_url(admin_url('options-general.php?page=xz-ai-settings')); ?>"
+        <a href="<?php echo esc_url(admin_url('index.php?page=xz-ai-settings')); ?>"
            class="page-title-action">AI 总结设置</a>
         <span class="xz-badge <?php echo $fresh['stale'] ? 'is-stale' : ''; ?>"><?php echo esc_html($fresh['text']); ?></span>
         <hr class="wp-header-end">
@@ -386,7 +386,7 @@ add_action('admin_notices', function () {
     if (!current_user_can('manage_options') || !xz_analytics_data_dir_is_public()) {
         return;
     }
-    echo '<div class="notice notice-warning"><p><strong>XZ 内容数据</strong>：数据目录 <code>'
+    echo '<div class="notice notice-warning"><p><strong>内容数据</strong>：数据目录 <code>'
         . esc_html(xz_analytics_data_dir())
         . '</code> 位于 web 根目录内，统计数据和 AI 配置可能被公网直接下载。'
         . '请在 <code>wp-config.php</code> 里设置 <code>XZ_ANALYTICS_DATA_DIR</code> '
